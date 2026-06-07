@@ -1,0 +1,3625 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SIYAH — Aesthetic Clothing</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ================================================================
+   CSS VARIABLES — ONLY LIGHT THEME
+================================================================ */
+    :root {
+      --cream: #F7F4F0;
+      --white: #FFFFFF;
+      --ink: #1A1A18;
+      --ink-light: #3D3D3A;
+      --olive: #2C3E2F;
+      --olive-light: #4A5E4D;
+      --olive-muted: #8A9E8D;
+      --sand: #D4C5B0;
+      --sand-light: #EDE4D8;
+      --accent: #C8A97E;
+      --text-muted: #8A8880;
+      --card-shadow: 0 2px 20px rgba(26, 26, 24, 0.07);
+      --card-shadow-hover: 0 8px 40px rgba(26, 26, 24, 0.14);
+      --radius: 12px;
+      --nav-h: 64px;
+      --annbar-h: 44px;
+      --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --bg:  #ffffff;
+      --surface: var(--white);
+      --border: var(--sand);
+      --text: var(--ink);
+      --text-sec: var(--ink-light);
+      --nav-bg: rgba(247, 244, 240, 0.95);
+      --card-img-bg: var(--sand-light);
+      --input-bg: var(--white);
+    }
+
+    /* ================================================================
+   RESET & BASE
+================================================================ */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      font-family: inherit;
+    }
+
+    /* ================================================================
+   ANNOUNCEMENT BAR (Marquee / Moving)
+================================================================ */
+    .ann-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1100;
+      height: var(--annbar-h);
+      background: #1A1A18;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .ann-marquee {
+      display: inline-block;
+      animation: marquee 18s linear infinite;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(247, 244, 240, 0.9);
+      text-transform: uppercase;
+      padding-left: 100%;
+    }
+
+    .ann-marquee span {
+      margin: 0 40px;
+    }
+
+    .ann-marquee i {
+      margin: 0 8px;
+      color: var(--accent);
+    }
+
+    @keyframes marquee {
+      0% {
+        transform: translateX(0);
+      }
+
+      100% {
+        transform: translateX(-100%);
+      }
+    }
+
+    .ann-close {
+      position: absolute;
+      right: 16px;
+      color: rgba(247, 244, 240, 0.6);
+      font-size: 14px;
+      padding: 4px;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    .ann-close:hover {
+      color: #fff;
+    }
+
+    /* ================================================================
+   NAVIGATION
+================================================================ */
+    .nav {
+      position: fixed;
+      top: var(--annbar-h);
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-h);
+      background: var(--nav-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(212, 197, 176, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      transition: box-shadow var(--transition), top 0.3s;
+    }
+
+    .nav.scrolled {
+      box-shadow: 0 2px 20px rgba(26, 26, 24, 0.08);
+    }
+
+    .nav-logo-img {
+      height: 100%;
+      width: 150px;
+      display: block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      position: relative;
+      padding-bottom: 3px;
+      transition: color var(--transition);
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--olive);
+      transition: width var(--transition);
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--olive);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .nav-icon-btn {
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--text-sec);
+      transition: all var(--transition);
+      font-size: 15px;
+    }
+
+    .nav-icon-btn:hover {
+      background: var(--sand-light);
+      color: var(--olive);
+    }
+
+    /* Search bar */
+    .search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow: hidden;
+      max-width: 0;
+      opacity: 0;
+      transition: max-width 0.35s, opacity 0.3s;
+    }
+
+    .search-wrap.open {
+      max-width: 220px;
+      opacity: 1;
+    }
+
+    .search-input {
+      width: 200px;
+      padding: 7px 12px;
+      background: var(--input-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--olive);
+    }
+
+    .search-clear {
+      margin-left: 4px;
+      color: var(--text-muted);
+      font-size: 13px;
+      padding: 4px;
+      opacity: 0;
+    }
+
+    .search-clear.visible {
+      opacity: 1;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 8px;
+      cursor: pointer;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--text);
+      transition: all var(--transition);
+      transform-origin: center;
+    }
+
+    .hamburger.open span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+
+    .hamburger.open span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.open span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* Mobile Menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: calc(var(--annbar-h) + var(--nav-h));
+      left: 0;
+      right: 0;
+      background: var(--nav-bg);
+      backdrop-filter: blur(16px);
+      z-index: 999;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      flex-direction: column;
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      display: block;
+      padding: 13px 40px;
+      font-size: 14px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      border-bottom: 1px solid rgba(212, 197, 176, 0.2);
+    }
+
+    .mobile-menu a:hover,
+    .mobile-menu a.active {
+      color: var(--olive);
+      background: var(--sand-light);
+      padding-left: 48px;
+    }
+
+    /* Mobile: show Instagram + TikTok, hide search/WA/desktop-only */
+    @media (max-width: 768px) {
+      .nav-icons .desktop-only {
+        display: none !important;
+      }
+
+      .nav-icons a.nav-icon-btn {
+        display: flex !important;
+      }
+    }
+
+    /* ================================================================
+   PAGE OFFSET
+================================================================ */
+    .page {
+      display: none;
+      margin-top: calc(var(--annbar-h) + var(--nav-h));
+    }
+
+    .page.active {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* ================================================================
+   HERO
+================================================================ */
+    .hero {
+      height: calc(100vh - var(--nav-h) - var(--annbar-h));
+      min-height: 500px;
+      max-height: 800px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1A1A18 0%, #2C3E2F 60%, #1A1A18 100%);
+    }
+
+    .hero-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.04;
+      background-image: repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255, 255, 255, 0.5) 40px, rgba(255, 255, 255, 0.5) 41px),
+        repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(255, 255, 255, 0.5) 40px, rgba(255, 255, 255, 0.5) 41px);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 0 40px;
+      max-width: 720px;
+    }
+
+    .hero-eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(52px, 8vw, 96px);
+      font-weight: 300;
+      line-height: 0.95;
+      color: #F7F4F0;
+      margin-bottom: 28px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: rgba(247, 244, 240, 0.6);
+      margin-bottom: 40px;
+      max-width: 380px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 32px;
+      background: var(--accent);
+      color: var(--ink);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    .hero-cta:hover {
+      background: #F7F4F0;
+      gap: 18px;
+    }
+
+    .hero-badge {
+      position: absolute;
+      bottom: 40px;
+      right: 40px;
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: rgba(247, 244, 240, 0.07);
+      border: 1px solid rgba(247, 244, 240, 0.15);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: rgba(247, 244, 240, 0.7);
+    }
+
+    .hero-badge .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 300;
+    }
+
+    .hero-badge .label {
+      font-size: 7px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Sale Ticker */
+    .sale-ticker {
+      background: var(--olive);
+      overflow: hidden;
+      height: 36px;
+      display: flex;
+      align-items: center;
+    }
+
+    .sale-ticker-inner {
+      white-space: nowrap;
+      animation: ticker 14s linear infinite;
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      color: rgba(247, 244, 240, 0.8);
+      text-transform: uppercase;
+    }
+
+    @keyframes ticker {
+      from {
+        transform: translateX(100vw);
+      }
+
+      to {
+        transform: translateX(-100%);
+      }
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 48px 0 24px;
+      margin: 0 0 0 0;
+    }
+
+    .section-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olive-muted);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 300;
+      color: var(--text);
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    .view-all-link {
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--olive);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap var(--transition);
+    }
+
+    .view-all-link:hover {
+      gap: 10px;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 0 16px;
+    }
+
+    .filter-select {
+      padding: 8px 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .filter-select:focus {
+      border-color: var(--olive);
+    }
+
+    .filter-clear {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: all 0.2s;
+    }
+
+    .filter-clear.visible {
+      display: flex;
+    }
+
+    .no-products {
+      padding: 60px 20px;
+      text-align: center;
+      color: var(--text-muted);
+    }
+
+    /* ================================================================
+   PRODUCT GRID
+================================================================ */
+    .products-section {
+      padding-bottom: 64px;
+    }
+
+    .products-grid {
+      display: grid;
+      gap: 10px;
+      padding: 10px 0 0;
+      margin: 0;
+    }
+
+    .products-grid.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .products-grid.cols-auto {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    /* ================================================================
+   PRODUCT CARD
+================================================================ */
+    .product-card {
+      background: var(--bg);
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      transition: box-shadow var(--transition), transform var(--transition);
+      user-select: none;
+    } 
+    .product-img-wrap {
+      position: relative;
+      aspect-ratio: 3/4;
+      overflow: hidden;
+    }
+
+    /* ---- PRODUCT MAIN IMAGE — transitions handled by JS ---- */
+    .product-main-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      /* JS swaps src; scale on hover via parent */
+      transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .product-card:hover .product-main-img {
+      transform: scale(1.05);
+    }
+
+    /* Badges */
+    .product-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--olive);
+      color: #F7F4F0;
+      font-size: 9px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      z-index: 2;
+    }
+
+    .product-badge.sale-badge {
+      background: #B5444A;
+    }
+
+    /* ---- QUICK VIEW / SHARE BUTTONS (top-right) ---- */
+    .card-actions {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      z-index: 3;
+    }
+
+    .card-action-btn {
+      width: 34px;
+      height: 34px;
+      background: rgba(247, 244, 240, 0.95);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-size: 13px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all var(--transition);
+      box-shadow: 0 2px 8px rgba(26, 26, 24, 0.15);
+    }
+
+    .product-card:hover .card-action-btn {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .card-action-btn:hover {
+      background: var(--olive);
+      color: #F7F4F0;
+    }
+
+  
+
+    .product-info {
+      padding: 14px 14px 16px;
+    }
+
+    .product-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 6px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .product-price {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .product-original-price {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .product-discount {
+      font-size: 10px;
+      color: #B5444A;
+      font-weight: 500;
+      background: rgba(181, 68, 74, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    /* ================================================================
+   QUICK VIEW MODAL (Product Detail Page)
+================================================================ */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 24, 0.7);
+      z-index: 2000;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border-radius: 16px;
+      max-width: 880px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      animation: modalIn 0.3s;
+    }
+
+    @keyframes modalIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      background: var(--cream);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      color: var(--ink-light);
+      z-index: 10;
+      transition: all var(--transition);
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: #F7F4F0;
+      transform: rotate(90deg);
+    }
+
+    .modal-images {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-main-img {
+      aspect-ratio: 3/4;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--card-img-bg);
+    }
+
+    .modal-main-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-thumbs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .modal-thumb {
+      width: 60px;
+      height: 72px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color var(--transition);
+      background: var(--card-img-bg);
+      flex-shrink: 0;
+    }
+
+    .modal-thumb.active,
+    .modal-thumb:hover {
+      border-color: var(--olive);
+    }
+
+    .modal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-details {
+      padding: 40px 32px 32px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-category {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--olive-muted);
+      margin-bottom: 10px;
+    }
+
+    .modal-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 30px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .modal-price-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .modal-price {
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--olive);
+    }
+
+    .modal-original {
+      font-size: 16px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+    }
+
+    .modal-discount-tag {
+      font-size: 11px;
+      color: #B5444A;
+      background: rgba(181, 68, 74, 0.1);
+      padding: 3px 9px;
+      border-radius: 4px;
+    }
+
+    .modal-desc {
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+      margin-bottom: 16px;
+    }
+
+    .modal-size-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .modal-sizes {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .size-chip {
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 12px;
+      color: var(--text-sec);
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .size-chip.selected {
+      border-color: var(--olive);
+      background: var(--olive);
+      color: #F7F4F0;
+    }
+
+    .size-guide-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--olive);
+      margin-bottom: 16px;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .modal-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .feature-tag {
+      font-size: 11px;
+      color: var(--text-sec);
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+    }
+
+    .modal-action-icons {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-icon-btn {
+      flex: 1;
+      padding: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 12px;
+      color: var(--text-sec);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.2s;
+    }
+
+    .modal-icon-btn:hover {
+      border-color: var(--olive);
+      color: var(--olive);
+    }
+
+    .modal-order-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 14px 24px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all var(--transition);
+      margin-top: 12px;
+    }
+
+    .modal-order-btn:hover {
+      background: #1ebe5c;
+    }
+
+    /* ================================================================
+   SIZE GUIDE POPUP
+================================================================ */
+    .size-guide-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 24, 0.6);
+      z-index: 3500;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .size-guide-overlay.open {
+      display: flex;
+    }
+
+    .size-guide-box {
+      background: var(--surface);
+      border-radius: 14px;
+      max-width: 480px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+    }
+
+    .size-guide-box h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-weight: 400;
+      margin-bottom: 20px;
+    }
+
+    .size-guide-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      background: var(--bg);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    .size-table th {
+      background: var(--bg);
+      padding: 10px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .size-table td {
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .size-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    /* ================================================================
+   PAGE HERO (inner pages)
+================================================================ */
+    .page-hero {
+      padding: 56px 40px 40px;
+      background: var(--ink);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1A1A18, #2C3E2F 70%, #1A1A18);
+      opacity: 0.9;
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .page-hero-label {
+      font-size: 10px;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .page-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 6vw, 64px);
+      font-weight: 300;
+      color: #F7F4F0;
+    }
+
+    .page-hero-title em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .page-hero-sub {
+      font-size: 14px;
+      color: rgba(247, 244, 240, 0.5);
+      margin-top: 10px;
+    }
+
+    /* ================================================================
+   ABOUT / CONTACT
+================================================================ */
+    .about-hero {
+      padding: 64px 40px;
+      background: var(--bg);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .about-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 48px;
+      font-weight: 300;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text);
+    }
+
+    .about-brand em {
+      font-style: italic;
+      color: var(--olive);
+    }
+
+    .about-text {
+      font-size: 15px;
+      color: var(--text-sec);
+      line-height: 1.9;
+    }
+
+    .contact-card {
+      background: var(--surface);
+      border-radius: 16px;
+      padding: 36px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .contact-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 400;
+      margin-bottom: 28px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: var(--bg);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      color: var(--olive);
+    }
+
+    .contact-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .contact-value {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .contact-value a {
+      color: var(--olive);
+    }
+
+    .wa-cta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 20px;
+      padding: 14px 20px;
+      background: #25D366;
+      color: #fff;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 500;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .wa-cta:hover {
+      background: #1ebe5c;
+    }
+
+    /* ================================================================
+   FAQ SECTION (used on all pages)
+================================================================ */
+    .faq-section {
+      padding: 64px 40px;
+      background: var(--bg);
+    }
+
+    .faq-inner {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    .faq-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      font-size: 15px;
+      font-weight: 400;
+      color: var(--text);
+      text-align: left;
+      gap: 12px;
+    }
+
+    .faq-q i {
+      font-size: 16px;
+      color: var(--olive-muted);
+      transition: transform var(--transition);
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-q i {
+      transform: rotate(180deg);
+    }
+
+    .faq-a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s, padding 0.35s;
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.8;
+    }
+
+    .faq-item.open .faq-a {
+      max-height: 200px;
+      padding-bottom: 20px;
+    }
+
+    /* Follow Instagram Button */
+    .follow-insta {
+      text-align: center;
+      margin: 0 auto 40px;
+    }
+
+    .follow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(45deg, #f09433, #d62976, #962fbf);
+      color: white;
+      padding: 12px 32px;
+      border-radius: 40px;
+      font-size: 14px;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: all 0.3s;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .follow-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      gap: 16px;
+    }
+
+    /* ================================================================
+   FOOTER
+================================================================ */
+    footer {
+      background: var(--ink);
+      color: rgba(247, 244, 240, 0.6);
+      padding: 48px 40px 28px;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 40px;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #F7F4F0;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .footer-tagline {
+      font-size: 13px;
+      color: rgba(247, 244, 240, 0.4);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(247, 244, 240, 0.5);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-btn {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(247, 244, 240, 0.15);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(247, 244, 240, 0.5);
+      font-size: 15px;
+      transition: all var(--transition);
+    }
+
+    .social-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(247, 244, 240, 0.08);
+      padding-top: 20px;
+      font-size: 11px;
+      text-align: center;
+      letter-spacing: 0.05em;
+    }
+
+    /* ================================================================
+   RESPONSIVE
+================================================================ */
+    @media (max-width: 1024px) {
+
+      .products-grid.cols-4,
+      .products-grid.cols-auto {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .hero-badge {
+        display: none;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav {
+        padding: 0 16px;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .products-grid.cols-4,
+      .products-grid.cols-auto {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .section-header {
+        padding: 36px 0 20px;
+        margin: 0 10px;
+      }
+
+      .page-hero {
+        padding: 40px 16px 32px;
+      }
+
+      .about-hero {
+        padding: 40px 16px;
+      }
+
+      .faq-section {
+        padding: 40px 16px;
+      }
+
+      footer {
+        padding: 36px 16px 20px;
+      }
+
+      .footer-top {
+        flex-direction: column;
+      }
+
+      .hero-content {
+        padding: 0 24px;
+      }
+
+      .modal-box {
+        grid-template-columns: 1fr;
+      }
+
+      .modal-details {
+        padding: 20px;
+      }
+
+      .modal-images {
+        padding: 16px;
+      }
+
+      .search-wrap {
+        display: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 {
+        font-size: 44px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+     ANNOUNCEMENT BAR (Moving Marquee)
+================================================================ -->
+  <div class="ann-bar" id="annBar">
+    <div class="ann-marquee">
+      <span>🚨 Get FLAT 20% OFF on shopping of Rs 10,000 or above</span>
+      <span>✦</span>
+      <span>Avail Free Shipping on purchasing atleast 3 items or more</span>
+      <span>✦</span>
+      <span>🚨 Get FLAT 20% OFF on shopping of Rs 10,000 or above</span>
+      <span>✦</span>
+      <span>Avail Free Shipping on purchasing atleast 3 items or more</span>
+    </div>
+    <div class="ann-close" onclick="dismissAnnBar()">✕</div>
+  </div>
+
+  <!-- ================================================================
+     NAVIGATION
+================================================================ -->
+  <nav class="nav" id="mainNav">
+    <!-- Mobile: Hamburger icon -->
+    <button class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+
+    <!-- Center / Left: Logo -->
+    <a href="#" onclick="showPage('home')" class="nav-logo-link">
+      <img src="logo.png" alt="SIYAH" class="nav-logo-img">
+    </a>
+
+    <!-- Desktop Navigation Links -->
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home')" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" onclick="showPage('shirts')" class="nav-link" data-page="shirts">Shirt's</a></li>
+      <li><a href="#" onclick="showPage('trousers')" class="nav-link" data-page="trousers">Trousers</a></li>
+      <li><a href="#" onclick="showPage('sale')" class="nav-link" data-page="sale">Sale</a></li>
+      <li><a href="#" onclick="showPage('contact')" class="nav-link" data-page="contact">About/Contact</a></li>
+    </ul>
+
+    <!-- Search (desktop only) -->
+    <div class="search-wrap" id="searchWrap">
+      <input type="text" class="search-input" id="searchInput" placeholder="Search products..."
+        oninput="handleSearch()">
+      <button class="search-clear" id="searchClear" onclick="clearSearch()">✕</button>
+    </div>
+
+    <!-- Right side icons -->
+    <div class="nav-icons">
+      <button class="nav-icon-btn desktop-only" onclick="toggleSearch()" title="Search" id="searchToggle">
+        <i class="fas fa-search"></i>
+      </button>
+      <a class="nav-icon-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"
+        title="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a class="nav-icon-btn" href="#" title="TikTok" target="_blank">
+        <i class="fab fa-tiktok"></i>
+      </a>
+      <a class="nav-icon-btn desktop-only" href="https://wa.me/923038178947" target="_blank" title="WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#" onclick="showPage('home');closeMenu()">Home</a>
+    <a href="#" onclick="showPage('shirts');closeMenu()">Shirt's</a>
+    <a href="#" onclick="showPage('trousers');closeMenu()">Trousers</a>
+    <a href="#" onclick="showPage('sale');closeMenu()">Sale</a>
+    <a href="#" onclick="showPage('contact');closeMenu()">About / Contact</a>
+  </div>
+
+  <!-- ================================================================
+     TOAST NOTIFICATION
+================================================================ -->
+  <div id="toast"
+    style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 20px;border-radius:8px;font-size:13px;z-index:9998;opacity:0;transition:opacity 0.3s;pointer-events:none;white-space:nowrap;">
+    ✅ Copied!</div>
+
+  <!-- ================================================================
+     QUICK VIEW MODAL
+================================================================ -->
+  <div class="modal-overlay" id="modal" onclick="closeModalOnOverlay(event)">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" onclick="closeModal()"><i class="fas fa-times"></i></button>
+      <div class="modal-images">
+        <div class="modal-main-img"><img id="modalMainImg" src="" alt="Product"></div>
+        <div class="modal-thumbs" id="modalThumbs"></div>
+      </div>
+      <div class="modal-details">
+        <div class="modal-category" id="modalCategory"></div>
+        <div class="modal-name" id="modalName"></div>
+        <div class="modal-price-row">
+          <span class="modal-price" id="modalPrice"></span>
+          <span class="modal-original" id="modalOriginal" style="display:none"></span>
+          <span class="modal-discount-tag" id="modalDiscount" style="display:none"></span>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-divider"></div>
+        <div class="modal-size-label">Select Size</div>
+        <div class="modal-sizes" id="modalSizes"></div>
+        <button class="size-guide-link" onclick="openSizeGuide()">📏 Size Guide</button>
+        <div class="modal-features" id="modalFeatures"></div>
+        <a class="modal-order-btn" id="modalOrderBtn" href="#" target="_blank">
+          <i class="fab fa-whatsapp"></i> Order on WhatsApp
+        </a>
+        <div class="modal-action-icons">
+          <button class="modal-icon-btn" onclick="copyOrderMsgFromModal()">📋 Copy Order Msg</button>
+          <button class="modal-icon-btn" onclick="shareProductFromModal()">🔗 Share Product</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     SIZE GUIDE POPUP
+================================================================ -->
+  <div class="size-guide-overlay" id="sizeGuideOverlay" onclick="closeSizeGuideOnOverlay(event)">
+    <div class="size-guide-box">
+      <button class="size-guide-close" onclick="closeSizeGuide()"><i class="fas fa-times"></i></button>
+      <h3>📏 Size Guide</h3>
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Size</th>
+            <th>Chest (in)</th>
+            <th>Length (in)</th>
+            <th>Shoulder (in)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>XS</td>
+            <td>34–36</td>
+            <td>26</td>
+            <td>16</td>
+          </tr>
+          <tr>
+            <td>S</td>
+            <td>36–38</td>
+            <td>27</td>
+            <td>17</td>
+          </tr>
+          <tr>
+            <td>M</td>
+            <td>38–40</td>
+            <td>28</td>
+            <td>18</td>
+          </tr>
+          <tr>
+            <td>L</td>
+            <td>40–42</td>
+            <td>29</td>
+            <td>19</td>
+          </tr>
+          <tr>
+            <td>XL</td>
+            <td>42–44</td>
+            <td>30</td>
+            <td>20</td>
+          </tr>
+          <tr>
+            <td>XXL</td>
+            <td>44–46</td>
+            <td>31</td>
+            <td>21</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="size-note">📌 Measurements mein 1 inch difference ho sakta hai. Size unsure ho toh ek size bada lena.
+      </p>
+    </div>
+  </div>
+
+  <!-- ================================================================
+     HOME PAGE
+================================================================ -->
+  <div id="page-home" class="page active">
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-pattern"></div>
+      <div class="hero-content">
+        <div class="hero-eyebrow">New Collection 2026</div>
+        <h1>Wear Your<br><em>Secret Life</em></h1>
+        <p class="hero-sub">Premium printed aesthetics. Minimal by design, loud in meaning. Pakistani craftsmanship,
+          elevated.</p>
+        <a class="hero-cta" href="#" onclick="showPage('shirts')">Shop Collection <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-badge">
+        <div class="num">100%</div>
+        <div class="label">Premium Cotton</div>
+      </div>
+    </section>
+
+    <div class="sale-ticker">
+      <div class="sale-ticker-inner">✦ FREE DELIVERY ON ORDERS ABOVE PKR 5000 ✦ PREMIUM DTF PRINTING ✦ 100% COTTON ✦
+        AESTHETIC DROPS ✦ DM TO ORDER ✦</div>
+    </div>
+
+    <section class="products-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">New Arrivals</div>
+          <div class="section-title">Latest <em>Shirts</em></div>
+        </div><a class="view-all-link" href="#" onclick="showPage('shirts')">View All <i
+            class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid cols-4" id="homeShirts"></div>
+    </section>
+
+    <section class="products-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Trending Now</div>
+          <div class="section-title">Aesthetic <em>Trousers</em></div>
+        </div><a class="view-all-link" href="#" onclick="showPage('trousers')">View All <i
+            class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid cols-4" id="homeTrousers"></div>
+    </section>
+
+    <section class="products-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">Limited Offers</div>
+          <div class="section-title">Sale <em>Picks</em></div>
+        </div><a class="view-all-link" href="#" onclick="showPage('sale')">View All <i
+            class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="products-grid cols-4" id="homeSale"></div>
+    </section>
+
+    <!-- FAQ Home Page — 6 questions -->
+    <div class="faq-section">
+      <div class="faq-inner">
+        <div class="faq-header">
+          <div class="section-label" style="text-align:center;">Got Questions?</div>
+          <div class="section-title" style="text-align:center;">Frequently <em>Asked</em></div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is the fabric quality? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">We use 100% ringspun cotton, 200–230 GSM. Soft, breathable, and shape-retaining even after
+            multiple washes. All prints use premium DTF technology — no fading, no cracking.</div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long does delivery take? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Lahore orders arrive in 1–2 business days. Other cities typically take 3–4 business days
+            via Leopards or Trax courier. You'll receive a tracking number once shipped.</div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is your return/exchange policy? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">We offer exchange within 3 days only in case of a manufacturing defect. Size exchanges are
+            not available, so please check our size guide before ordering. Sale items are final sale.</div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I place an order? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Click the "Order Now" button on any product card or use the "Order on WhatsApp" button in
+            the Quick View. A message will be pre-filled — just send it! We'll confirm availability and share payment
+            details.</div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">We accept EasyPaisa, JazzCash, and bank transfers (50% advance required). Cash on Delivery
+            is available for repeat customers only. Full payment is required for first-time orders.</div>
+        </div>
+        <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you ship nationwide? <i
+              class="fas fa-chevron-down"></i></button>
+          <div class="faq-a">Yes! We ship across all of Pakistan via Leopards Courier and Trax. Delivery charges apply
+            based on your city. Free shipping on orders above PKR 5,000.</div>
+        </div>
+      </div>
+    </div>
+    <div class="follow-insta"><a class="follow-btn"
+        href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i
+          class="fab fa-instagram"></i> Follow on Instagram</a></div>
+
+    <footer>
+      <div class="footer-top">
+        <div>
+          <div class="footer-brand">SIYAH</div>
+          <div class="footer-tagline">Premium Printed Aesthetics — Lahore</div>
+        </div>
+        <div class="footer-links"><a href="#" onclick="showPage('home')">Home</a><a href="#"
+            onclick="showPage('shirts')">Shirt's</a><a href="#" onclick="showPage('trousers')">Trousers</a><a href="#"
+            onclick="showPage('sale')">Sale</a><a href="#" onclick="showPage('contact')">Contact</a></div>
+        <div class="footer-social"><a class="social-btn"
+            href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i
+              class="fab fa-instagram"></i></a><a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a><a
+            class="social-btn" href="https://wa.me/923038178947" target="_blank"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-bottom">© 2026 SIYAH — All Rights Reserved — Lahore, Pakistan</div>
+    </footer>
+  </div>
+
+  <!-- ================================================================
+     SHIRTS PAGE
+================================================================ -->
+  <div id="page-shirts" class="page">
+    <div class="page-hero">
+      <div class="page-hero-content">
+        <div class="page-hero-label">Collection</div>
+        <div class="page-hero-title">Aesthetic <em>Shirt's</em></div>
+        <div class="page-hero-sub">Premium cotton · DTF printed · Lahore-made</div>
+      </div>
+    </div>
+    <section class="products-section">
+      <div class="section-header">
+        <div>
+          <div class="section-label">All Shirts</div>
+          <div class="section-title">Full <em>Collection</em></div>
+        </div>
+      </div>
+      <div class="filter-bar"><select class="filter-select" id="shirtsFilter"
+          onchange="applyFilter('allShirts','shirt')">
+          <option value="">All Sizes</option>
+          <option value="XS">XS</option>
+          <option value="S">S</option>
+          <option value="M">M</option>
+          <option value="L">L</option>
+          <option value="XL">XL</option>
+          <option value="XXL">XXL</option>
+        </select><button class="filter-clear" id="shirtsFilterClear"
+          onclick="clearFilter('shirtsFilter','allShirts','shirt')">✕ Clear Filter</button></div>
+      <div class="products-grid cols-auto" id="allShirts"></div>
+    </section>
+  </div>
+  <!-- ================================================================
+     TROUSERS PAGE
+================================================================ -->
+  <div id="page-trousers" class="page">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-label">Collection</div>
+      <div class="page-hero-title">Premium <em>Trousers</em></div>
+      <div class="page-hero-sub">Comfort meets aesthetic — tailored for the streets</div>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">All Trousers</div>
+        <div class="section-title">Full <em>Collection</em></div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-select" id="trousersFilter" onchange="applyFilter('allTrousers','trouser')">
+        <option value="">All Sizes</option>
+        <option value="XS">XS</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+        <option value="XXL">XXL</option>
+      </select>
+      <button class="filter-clear" id="trousersFilterClear" onclick="clearFilter('trousersFilter','allTrousers','trouser')">✕ Clear Filter</button>
+    </div>
+    <div class="products-grid cols-auto" id="allTrousers"></div>
+  </section>
+  <!-- Trousers specific FAQ -->
+  <div class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="section-label" style="text-align:center;">FAQs</div>
+        <div class="section-title" style="text-align:center;">Trousers <em>Questions</em></div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What fabric are the trousers made from? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Our trousers use premium cotton twill and cotton fleece depending on the style. Cargo and utility pants use durable twill, while joggers and track pants use soft cotton fleece. All fabrics are locally sourced from Lahore.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I find my trouser size? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Measure your waist and hip circumference, then check our Size Guide available in every product's Quick View. Our trousers typically have an elastic or drawstring waist for flexibility. When between sizes, size up for comfort.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Are the trousers available in different colors? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Each listing shows the available colorways. Most of our pieces come in neutral, earthy tones — blacks, olives, and creams — to match the SIYAH aesthetic. New colorways drop with each collection.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I care for my SIYAH trousers? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Machine wash cold on gentle cycle. For printed trousers, turn inside out before washing. Hang dry or tumble dry on low heat. Do not iron directly on prints. Avoid bleach and dry cleaning.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I pair SIYAH trousers with your shirts? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Absolutely! Our pieces are designed to work together. Check our Instagram @siyahstudio_ for outfit inspiration. We also offer bundle deals on the Sale page if you want to grab a full look at a discounted price.</div>
+      </div>
+    </div>
+  </div>
+  <div class="follow-insta"><a class="follow-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i> Follow on Instagram</a></div>
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">SIYAH</div>
+        <div class="footer-tagline">Premium Printed Aesthetics — Lahore</div>
+      </div>
+      <div class="footer-links"><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('shirts')">Shirt's</a><a href="#" onclick="showPage('trousers')">Trousers</a><a href="#" onclick="showPage('sale')">Sale</a><a href="#" onclick="showPage('contact')">Contact</a></div>
+      <div class="footer-social"><a class="social-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i></a><a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a><a class="social-btn" href="https://wa.me/923038178947" target="_blank"><i class="fab fa-whatsapp"></i></a></div>
+    </div>
+    <div class="footer-bottom">© 2026 SIYAH — All Rights Reserved</div>
+  </footer>
+</div>
+  <!-- ================================================================
+     SALE PAGE
+================================================================ -->
+ <div id="page-sale" class="page">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-label">Limited Time</div>
+      <div class="page-hero-title"><em>Sale</em> Picks</div>
+      <div class="page-hero-sub">Premium quality — discounted prices. Grab before they're gone.</div>
+    </div>
+  </div>
+  <section class="products-section">
+    <div class="section-header">
+      <div>
+        <div class="section-label">Discounted Items</div>
+        <div class="section-title">Best <em>Deals</em></div>
+      </div>
+    </div>
+    <div class="filter-bar">
+      <select class="filter-select" id="saleFilter" onchange="applyFilter('allSale','sale')">
+        <option value="">All Sizes</option>
+        <option value="S">S</option>
+        <option value="M">M</option>
+        <option value="L">L</option>
+        <option value="XL">XL</option>
+      </select>
+      <button class="filter-clear" id="saleFilterClear" onclick="clearFilter('saleFilter','allSale','sale')">✕ Clear Filter</button>
+    </div>
+    <div class="products-grid cols-auto" id="allSale"></div>
+  </section>
+  <!-- Sale specific FAQ -->
+  <div class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="section-label" style="text-align:center;">FAQs</div>
+        <div class="section-title" style="text-align:center;">Sale <em>Info</em></div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Are sale items final sale? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Yes. All items on the Sale page are final sale. Returns and exchanges are not accepted for discounted items. However, if you receive a manufacturing defect, contact us within 24 hours with a photo and we'll sort it out.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How long will the sale last? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Sale items are available while stocks last — no restocks guaranteed. Once a size is gone, it's gone! We recommend ordering quickly to secure your size, especially for popular pieces.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Is the quality different from regular price items? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Not at all! Sale items are the same premium quality as our regular collection. Discounts are offered on previous-season pieces, last-few-units stock, or bundle deals. You get the same fabric and print quality at a lower price.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What payment methods work for sale orders? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Same as regular orders — EasyPaisa, JazzCash, or bank transfer (50% advance). COD is available for verified repeat customers. Sale orders require full advance payment due to limited stock.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Can I use a discount code on sale items? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Discount codes and additional offers cannot be combined with already-discounted sale items. However, the flat 20% off promotion applies on orders above PKR 10,000 even if items are from the sale section.</div>
+      </div>
+    </div>
+  </div>
+  <div class="follow-insta"><a class="follow-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i> Follow on Instagram</a></div>
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">SIYAH</div>
+        <div class="footer-tagline">Premium Printed Aesthetics — Lahore</div>
+      </div>
+      <div class="footer-links"><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('shirts')">Shirt's</a><a href="#" onclick="showPage('trousers')">Trousers</a><a href="#" onclick="showPage('sale')">Sale</a><a href="#" onclick="showPage('contact')">Contact</a></div>
+      <div class="footer-social"><a class="social-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i></a><a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a><a class="social-btn" href="https://wa.me/923038178947" target="_blank"><i class="fab fa-whatsapp"></i></a></div>
+    </div>
+    <div class="footer-bottom">© 2026 SIYAH — All Rights Reserved</div>
+  </footer>
+</div>
+  <!-- ================================================================
+     CONTACT + ABOUT PAGE
+================================================================ -->
+  <div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="page-hero-content">
+      <div class="page-hero-label">Our Story</div>
+      <div class="page-hero-title">About & <em>Contact</em></div>
+      <div class="page-hero-sub">Lahore-based aesthetic brand — born from passion</div>
+    </div>
+  </div>
+  <section class="about-hero">
+    <div class="about-layout">
+      <div>
+        <div class="about-brand">The <em>Secret</em><br>behind the Life.</div>
+        <div class="about-text">
+          <p>SIYAH started as a quiet obsession — the gap between what Pakistani youth wanted to wear and what the market was offering. We wanted pieces that felt personal. Printed with intention, cut for comfort, and priced for real people.</p>
+          <p>Every piece is made using premium 100% cotton fabric, sourced locally from Lahore's finest textile markets. Our DTF printing ensures your design stays vivid wash after wash — no fading, no cracking.</p>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--olive);font-style:italic;">"Wear what you feel. Not what you're told."</p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <h3>Get in Touch</h3>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-whatsapp"></i></div>
+          <div><div class="contact-label">WhatsApp</div><div class="contact-value"><a href="https://wa.me/923038178947" target="_blank">+92 303 8178947</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div><div class="contact-label">Instagram</div><div class="contact-value"><a href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank">@siyahstudio_</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div><div class="contact-label">Email</div><div class="contact-value"><a href="mailto:siyah.pk@gmail.com">siyah.pk@gmail.com</a></div></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div><div class="contact-label">Location</div><div class="contact-value">Shah Alam Market, Lahore, Pakistan</div></div>
+        </div>
+        <a class="wa-cta" href="https://wa.me/923038178947?text=Hi%20SIYAH!%20I%20want%20to%20know%20more%20about%20your%20collection." target="_blank"><i class="fab fa-whatsapp"></i> Chat on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Contact Page — (Now inside contact page) -->
+  <div class="faq-section">
+    <div class="faq-inner">
+      <div class="faq-header">
+        <div class="section-label" style="text-align:center;">Still have questions?</div>
+        <div class="section-title" style="text-align:center;">Get <em>Answers</em></div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How do I place an order? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Click "Order Now" on any product card or "Order on WhatsApp" in the Quick View. A pre-filled message will open in WhatsApp — just send it! We'll confirm stock availability, your size, and share payment details within a few hours.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What payment methods do you accept? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">We accept EasyPaisa, JazzCash, and direct bank transfers. A 50% advance is required for all first-time orders. Cash on Delivery is available for verified repeat customers in Lahore and major cities.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">Do you ship nationwide? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Yes! We ship to all cities across Pakistan via Leopards Courier and Trax. Lahore delivery is 1–2 business days. Other cities take 3–4 business days. Delivery charges vary by location. Free shipping on orders above PKR 5,000.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">What is your return policy? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">We offer exchange within 3 days of delivery only in case of a confirmed manufacturing defect (wrong item, torn seam, print issue). Size exchanges are not available — please refer to our Size Guide before ordering. Sale items are non-returnable.</div>
+      </div>
+      <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">How can I track my order? <i class="fas fa-chevron-down"></i></button>
+        <div class="faq-a">Once your order is dispatched, we'll send you a tracking number via WhatsApp. You can use it to track your parcel on the Leopards or Trax website. If you have any issues, just message us directly on WhatsApp.</div>
+      </div>
+    </div>
+  </div>
+  <div class="follow-insta"><a class="follow-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i> Follow on Instagram</a></div>
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">SIYAH</div><div class="footer-tagline">Premium Printed Aesthetics — Lahore</div></div>
+      <div class="footer-links"><a href="#" onclick="showPage('home')">Home</a><a href="#" onclick="showPage('shirts')">Shirt's</a><a href="#" onclick="showPage('trousers')">Trousers</a><a href="#" onclick="showPage('sale')">Sale</a><a href="#" onclick="showPage('contact')">Contact</a></div>
+      <div class="footer-social"><a class="social-btn" href="https://www.instagram.com/siyahstudio_?igsh=MTl5YXd3OWVpODV0OQ==" target="_blank"><i class="fab fa-instagram"></i></a><a class="social-btn" href="#"><i class="fab fa-tiktok"></i></a><a class="social-btn" href="https://wa.me/923038178947" target="_blank"><i class="fab fa-whatsapp"></i></a></div>
+    </div>
+    <div class="footer-bottom">© 2026 SIYAH — All Rights Reserved — Lahore, Pakistan</div>
+  </footer>
+</div>
+  <script>
+    'use strict';
+
+    /* ================================================================
+       CONSTANTS
+    ================================================================ */
+    const WA_NUMBER = '923038178947';
+
+    /* ================================================================
+       PRODUCT DATA — Each product now has 4 images
+       images[0] = main/display image
+       images[1] = hover image (always used on mouseenter)
+       images[2] = carousel 3rd image
+       images[3] = carousel 4th image
+    ================================================================ */
+    const products = [
+      {
+        id: 1, name: 'Classic Pique Polo - Mustard', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1005.jpg',
+          'images/product1006.jpg',
+          'images/product1007.jpg',
+          'images/product1008.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: 'Limited'
+      },
+      {
+        id: 2, name: 'Classic Pique Polo - Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1009.jpg',
+          'images/product1010.jpg',
+          'images/product1011.jpg',
+          'images/product1012.jpg'
+        ],
+        description: 'Botanical aesthetic print.', features: ['210 GSM', 'Regular Fit'], badge: null
+      },
+      {
+        id: 3, name: 'Classic Pique Polo - Taupe', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1013.jpg',
+          'images/product1014.jpg',
+          'images/product1015.jpg',
+          'images/product1016.jpg'
+        ],
+        description: 'Urdu art print oversized tee.', features: ['230 GSM', 'Chest Print', 'Oversized'], badge: 'Bestseller'
+      },
+      {
+        id: 4, name: 'Classic Stripe Collar Polo - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1017.jpg',
+          'images/product1018.jpg',
+          'images/product1019.jpg',
+          'images/product1020.jpg'
+        ],
+        description: 'Abstract texture graphic.', features: ['220 GSM', 'Sleeve Print'], badge: null
+      },
+      {
+        id: 5, name: 'Signature Twin-Tip Polo - Mocha', category: 'shirt',price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1021.jpg',
+          'images/product1022.jpg',
+          'images/product1023.jpg',
+          'images/product1024.jpg'
+        ],
+        description: 'Premium button-up with printed back panel.', features: ['210 GSM', 'Back Print', 'Premium'], badge: 'New'
+      },
+      {
+        id: 6, name: 'Signature Twin-Tip Polo - Mocha', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1025.jpg',
+          'images/product1026.jpg',
+          'images/product1027.jpg',
+          'images/product1028.jpg'
+        ],
+        description: 'Drop shoulder cut, graphic front.', features: ['200 GSM', 'Drop Shoulder'], badge: null
+      },
+      {
+        id: 7, name: 'Heritage Twin-Tip Polo - Mustard', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L', 'XL'],
+        images: [
+          'images/product1029.jpg',
+          'images/product1030.jpg',
+          'images/product1031.jpg',
+          'images/product1032.jpg'
+        ],
+        description: 'Earth-toned heritage print.', features: ['220 GSM', 'All-over Print'], badge: null
+      },
+      {
+        id: 8, name: 'Classic Pique Polo - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L', 'XL'],
+        images: [
+          'images/product1033.jpg',
+          'images/product1034.jpg',
+          'images/product1035.jpg',
+          'images/product1036.jpg'
+        ],
+        description: 'Relaxed cargo fit.', features: ['Cotton Twill', 'Cargo Pockets'], badge: 'New'
+      },
+      {
+        id: 9, name: 'Classic Pique Polo - Burgundy', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1037.jpg',
+          'images/product1038.jpg',
+          'images/product1039.jpg',
+          'images/product1040.jpg'
+        ],
+        description: 'Soft cotton joggers with side print.', features: ['Cotton Fleece', 'Side Print'], badge: null
+      },
+      {
+        id: 10, name: 'Classic Pique Polo - Steel Gray', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1041.jpg',
+          'images/product1042.jpg',
+          'images/product1043.jpg',
+          'images/product1044.jpg'
+        ],
+        description: 'Multi-pocket utility shirts.', features: ['Twill', 'Utility Pockets'], badge: 'Limited'
+      },
+      {
+        id: 11, name: 'Signature Twin-Tip Polo - Dark Teal', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1045.jpg',
+          'images/product1046.jpg',
+          'images/product1047.jpg',
+          'images/product1048.jpg'
+        ],
+        description: 'Traditional shalwar silhouette.', features: ['Soft Cotton', 'Printed Hem'], badge: 'Bestseller'
+      },
+      {
+        id: 12, name: 'Classic Pique Polo - Mocha', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L', 'XL'],
+        images: [
+          'images/product1049.jpg',
+          'images/product1050.jpg',
+          'images/product1051.jpg',
+          'images/product1052.jpg'
+        ],
+        description: 'Slim-cut with subtle pattern.', features: ['Twill', 'Slim Fit'], badge: null
+      },
+      {
+        id: 13, name: 'Classic Pique Polo - Dark Teal', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
+        images: [
+          'images/product1053.jpg',
+          'images/product1054.jpg',
+          'images/product1055.jpg',
+          'images/product1056.jpg'
+        ],
+        description: 'Classic track pant with side print.', features: ['Jersey', 'Track Fit'], badge: null
+      },
+      {
+        id: 14, name: 'Embroidered Lion Pique Polo - Dark Teal', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1057.jpg',
+          'images/product1058.jpg',
+          'images/product1059.jpg',
+          'images/product1060.jpg'
+        ],
+        description: 'Washed cotton, faded chest print.', features: ['Washed Cotton', 'Faded Print'], badge: ''
+      },
+      {
+        id: 15, name: 'Classic Pique Polo - White', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L'],
+        images: [
+          'images/product1061.jpg',
+          'images/product1062.jpg',
+          'images/product1063.jpg',
+          'images/product1064.jpg'
+        ],
+        description: 'Ink Jogger clearance.', features: ['Cotton Fleece', 'Clearance'], badge: ''
+      },
+      {
+        id: 16, name: 'Signature Twin-Tip Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1065.jpg',
+          'images/product1066.jpg',
+          'images/product1067.jpg',
+          'images/product1068.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 17, name: 'Classic Stripe Collar Polo - Taupezs ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1069.jpg',
+          'images/product1070.jpg',
+          'images/product1071.jpg',
+          'images/product1072.jpg'
+        ],
+        description: 'Premium button-up clearance.', features: ['210 GSM', 'Back Print'], badge: ''
+      },
+      {
+        id: 18, name: 'Premium Zip Polo shirt-Red', category: 'shirt', price: 1800, originalPrice: 2350,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1073.jpg',
+          'images/product1074.jpg',
+          'images/product1075.jpg',
+          'images/product1076.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 19, name: 'Cream & Burgundy Strip Polo - Steel Blue', category: 'shirt', price: 2400, originalPrice: 3050,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1077.jpg',
+          'images/product1078.jpg',
+          'images/product1079.jpg',
+          'images/product1080.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 20, name: 'Cream & Burgundy Strip Polo - Sage Green', category: 'shirt', price: 2100, originalPrice: 3050,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1081.jpg',
+          'images/product1082.jpg',
+          'images/product1083.jpg',
+          'images/product1084.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 21, name: 'Classic Stripe Collar Polo Burgundy', category: 'shirt', price: 1850, originalPrice: 2250,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1085.jpg',
+          'images/product1086.jpg',
+          'images/product1087.jpg',
+          'images/product1088.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 22, name: 'Nextgen contrast Zip Polo Blue & Mustard', category: 'shirt', price: 1999, originalPrice: 2499,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1089.jpg',
+          'images/product1090.jpg',
+          'images/product1091.jpg',
+          'images/product1092.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 23, name: 'Premium zip Polo shirt- Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1093.jpg',
+          'images/product1094.jpg',
+          'images/product1095.jpg',
+          'images/product1096.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 24, name: 'Signature Twin-Tip Polo - Forest Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1097.jpg',
+          'images/product1098.jpg',
+          'images/product1099.jpg',
+          'images/product1100.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 25, name: 'Heritage Twin-Tip Polo - Red', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1101.jpg',
+          'images/product1102.jpg',
+          'images/product1103.jpg',
+          'images/product1104.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 26, name: 'Classic Stipe Collar Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1105.jpg',
+          'images/product1106.jpg',
+          'images/product1107.jpg',
+          'images/product1108.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 27, name: 'Embroidered Lion Pique Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1109.jpg',
+          'images/product1110.jpg',
+          'images/product1111.jpg',
+          'images/product1112.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 28, name: 'Embroidered Lion Pique Polo - Burgundy', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1113.jpg',
+          'images/product1114.jpg',
+          'images/product1115.jpg',
+          'images/product1116.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 29, name: 'Embroidered Lion Pique Polo - Steel Gray', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1117.jpg',
+          'images/product1118.jpg',
+          'images/product1119.jpg',
+          'images/product1120.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 30, name: 'Heritage Twin-Tip Polo - Burgundy', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1121.jpg',
+          'images/product1122.jpg',
+          'images/product1123.jpg',
+          'images/product1124.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 31, name: 'Classic Stipe Collar Polo - Mocha', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1125.jpg',
+          'images/product1126.jpg',
+          'images/product1127.jpg',
+          'images/product1128.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 32, name: 'Premium Zip Polo Shirt - Teal Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1129.jpg',
+          'images/product1130.jpg',
+          'images/product1131.jpg',
+          'images/product1132.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 33, name: 'Premium Zip Polo Shirt - Steel Gray', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1133.jpg',
+          'images/product1134.jpg',
+          'images/product1135.jpg',
+          'images/product1136.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 34, name: 'Heritage Twin-Tin Polo - Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1137.jpg',
+          'images/product1138.jpg',
+          'images/product1139.jpg',
+          'images/product1140.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 35, name: 'Heritage Twin-Tip Polo - Taupe', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1141.jpg',
+          'images/product1142.jpg',
+          'images/product1143.jpg',
+          'images/product1144.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 36, name: 'Heritage Twin-Tip Polo - Mocha', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1145.jpg',
+          'images/product1146.jpg',
+          'images/product1147.jpg',
+          'images/product1148.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 37, name: 'Heritage Stripe Zip Polo Shirt - Black & Brown ', category: 'shirt', price: 2499, originalPrice: 2999,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1149.jpg',
+          'images/product1150.jpg',
+          'images/product1151.jpg',
+          'images/product1152.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: 'Best Seller'
+      },
+       {
+        id: 38, name: 'Classic Pique Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1153.jpg',
+          'images/product1154.jpg',
+          'images/product1155.jpg',
+          'images/product1156.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 39, name: 'Signature Polo Rider Shirt - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1157.jpg',
+          'images/product1158.jpg',
+          'images/product1159.jpg',
+          'images/product1160.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 40, name: 'Nextgen Contrast Zip Polo - Sky Blue & Black', category: 'shirt', price: 1999, originalPrice: 2399,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1161.jpg',
+          'images/product1162.jpg',
+          'images/product1163.jpg',
+          'images/product1164.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 41, name: 'U.S. Polo Assn. Contrast Zip Polo -Red', category: 'shirt', price: 1999, originalPrice: 2399,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1165.jpg',
+          'images/product1166.jpg',
+          'images/product1167.jpg',
+          'images/product1168.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 42, name: 'U.S. Polo Assn. Contrast Zip Polo - Olive', category: 'shirt', price: 1999, originalPrice: 2399,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1169.jpg',
+          'images/product1170.jpg',
+          'images/product1171.jpg',
+          'images/product1172.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: 'Best Seller'
+      },
+       {
+        id: 43, name: 'U.S. Polo Assn. Contrast Zip Polo - Black', category: 'shirt', price: 1999, originalPrice: 2399,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1173.jpg',
+          'images/product1174.jpg',
+          'images/product1175.jpg',
+          'images/product1176.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 44, name: 'Classic Stripe Collar Polo - Teal Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1177.jpg',
+          'images/product1178.jpg',
+          'images/product1179.jpg',
+          'images/product1180.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 45, name: 'Premium Zip Polo Shirt - Steel Gray', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1181.jpg',
+          'images/product1182.jpg',
+          'images/product1183.jpg',
+          'images/product1184.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 46, name: 'Heritage Laural Polo Shirt - Navy Blue ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1185.jpg',
+          'images/product1186.jpg',
+          'images/product1187.jpg',
+          'images/product1188.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 47, name: 'Premium Zip Polo Shirt - White', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1189.jpg',
+          'images/product1190.jpg',
+          'images/product1191.jpg',
+          'images/product1192.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: 'Best Seller'
+      },
+       {
+        id: 48, name: 'Heritage Twin-Tin Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1193.jpg',
+          'images/product1194.jpg',
+          'images/product1195.jpg',
+          'images/product1196.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 49, name: 'Heritage laurel Polo Shirt - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1197.jpg',
+          'images/product1198.jpg',
+          'images/product1199.jpg',
+          'images/product1200.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 50, name: 'Heritage Twin-Tip Polo - Black ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1201.jpg',
+          'images/product1202.jpg',
+          'images/product1203.jpg',
+          'images/product1204.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 51, name: 'Heritage Laurel Polo shirt - white', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1205.jpg',
+          'images/product1206.jpg',
+          'images/product1207.jpg',
+          'images/product1208.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 52, name: 'Heritae Laurel Polo Shirt - Rust Orange', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1209.jpg',
+          'images/product1210.jpg',
+          'images/product1211.jpg',
+          'images/product1212.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 53, name: 'Signature Polo Rider shirt - Teal Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1213.jpg',
+          'images/product1214.jpg',
+          'images/product1215.jpg',
+          'images/product1216.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 54, name: 'Signature Polo Rider Shirt - Navy Blue ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1217.jpg',
+          'images/product1218.jpg',
+          'images/product1219.jpg',
+          'images/product1220.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 55, name: 'Signature Polo Rider Shirt - Forest Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1221.jpg',
+          'images/product1222.jpg',
+          'images/product1223.jpg',
+          'images/product1224.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 56, name: 'Heritage laurel Polo Shirt - Forest Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1225.jpg',
+          'images/product1226.jpg',
+          'images/product1227.jpg',
+          'images/product1228.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 57, name: 'Heritage Laurel Polo Shirt - Black ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1229.jpg',
+          'images/product1230.jpg',
+          'images/product1231.jpg',
+          'images/product1232.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 58, name: 'Classic Stripe Collar Polo - Forest Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1233.jpg',
+          'images/product1234.jpg',
+          'images/product1235.jpg',
+          'images/product1236.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 59, name: 'Nextgen Contrast Zip Polo - Olive Green', category: 'shirt', price: 1999, originalPrice: 2499,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1237.jpg',
+          'images/product1238.jpg',
+          'images/product1239.jpg',
+          'images/product1240.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 60, name: 'Signature Twin-Tip Polo - Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1241.jpg',
+          'images/product1242.jpg',
+          'images/product1243.jpg',
+          'images/product1244.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 61, name: 'Premium Zip Polo Shirt - Coffee Brown', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1245.jpg',
+          'images/product1246.jpg',
+          'images/product1247.jpg',
+          'images/product1248.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 62, name: 'Heritage Stripe Zip Polo Shirt - Black & Cream', category: 'shirt', price: 2499, originalPrice: 3150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1249.jpg',
+          'images/product1250.jpg',
+          'images/product1251.jpg',
+          'images/product1252.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 63, name: 'Heritage Stripe Zip Polo Shirt - Sand & Black', category: 'shirt', price: 2499, originalPrice: 3150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1253.jpg',
+          'images/product1254.jpg',
+          'images/product1255.jpg',
+          'images/product1256.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 64, name: 'Cream & Burgundy Stripe Polo - Mustard Green', category: 'shirt', price:  2499, originalPrice: 3150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1257.jpg',
+          'images/product1258.jpg',
+          'images/product1259.jpg',
+          'images/product1260.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 65, name: 'Classic Stripe Collar Polo - Mustard Gold', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1261.jpg',
+          'images/product1262.jpg',
+          'images/product1263.jpg',
+          'images/product1264.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+      {
+        id: 66, name: 'Embroidered Lion Pique Polo - White', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1265.jpg',
+          'images/product1266.jpg',
+          'images/product1267.jpg',
+          'images/product1268.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 67, name: 'Premium Zip Polo Shirt - Olive Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1269.jpg',
+          'images/product1270.jpg',
+          'images/product1271.jpg',
+          'images/product1272.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      }
+      ,
+       {
+        id: 68, name: 'Classic Stripe Collar Polo - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1273.jpg',
+          'images/product1274.jpg',
+          'images/product1275.jpg',
+          'images/product1276.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+       {
+        id: 69, name: 'Heritage Twin-Tip Polo - Dark Teal ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['S', 'M', 'L'],
+        images: [
+          'images/product1277.jpg',
+          'images/product1278.jpg',
+          'images/product1279.jpg',
+          'images/product1280.jpg'
+        ],
+        description: 'Last batch, special price.', features: ['220 GSM', 'Final Stock'], badge: ''
+      },
+
+    /* ================================================================
+        Sale Products 
+    ================================================================ */
+
+       {
+        id: 1, name: 'Classic Pique Polo - Mustard', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1005.jpg',
+          'images/product1006.jpg',
+          'images/product1007.jpg',
+          'images/product1008.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: 'Limited'
+      },
+       {
+        id: 2, name: 'Classic Pique Polo - Navy Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1009.jpg',
+          'images/product1010.jpg',
+          'images/product1011.jpg',
+          'images/product1012.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: 'Limited'
+      },
+       {
+        id: 3, name: 'Classic Pique Polo - Olive Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1013.jpg',
+          'images/product1014.jpg',
+          'images/product1015.jpg',
+          'images/product1016.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: 'Limited'
+      },
+       {
+        id: 4, name: 'Classic Pique Polo - Maroon Red', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1017.jpg',
+          'images/product1018.jpg',
+          'images/product1019.jpg',
+          'images/product1020.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+       {
+        id: 5, name: 'Classic Pique Polo - Steel Gray ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1021.jpg',
+          'images/product1022.jpg',
+          'images/product1023.jpg',
+          'images/product1024.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+       {
+        id: 6, name: 'Classic Pique Polo - White', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1025.jpg',
+          'images/product1026.jpg',
+          'images/product1027.jpg',
+          'images/product1028.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 7, name: 'Classic Pique Polo - Burgundy', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1029.jpg',
+          'images/product1030.jpg',
+          'images/product1031.jpg',
+          'images/product1032.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 8, name: 'Classic Pique Polo - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1033.jpg',
+          'images/product1034.jpg',
+          'images/product1035.jpg',
+          'images/product1036.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 9, name: 'Classic Pique Polo - Sky Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1037.jpg',
+          'images/product1038.jpg',
+          'images/product1039.jpg',
+          'images/product1040.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 10, name: 'Classic Pique Polo - Red', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1041.jpg',
+          'images/product1042.jpg',
+          'images/product1043.jpg',
+          'images/product1044.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },{
+        id: 11, name: 'Classic Pique Polo - Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1045.jpg',
+          'images/product1046.jpg',
+          'images/product1047.jpg',
+          'images/product1048.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },{
+        id: 12, name: 'Classic Pique Polo - Mustard Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1049.jpg',
+          'images/product1050.jpg',
+          'images/product1051.jpg',
+          'images/product1052.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 13, name: 'Classic Pique Polo - Teal Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1053.jpg',
+          'images/product1054.jpg',
+          'images/product1055.jpg',
+          'images/product1056.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 14, name: 'Classic Pique Polo - Olive Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1057.jpg',
+          'images/product1058.jpg',
+          'images/product1059.jpg',
+          'images/product1060.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 15, name: 'Classic Pique Polo - Maroon Red', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1061.jpg',
+          'images/product1062.jpg',
+          'images/product1063.jpg',
+          'images/product1064.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 16, name: 'Classic Pique Polo - Steel Gray ', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1065.jpg',
+          'images/product1066.jpg',
+          'images/product1067.jpg',
+          'images/product1068.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 17, name: 'Classic Pique Polo - White', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1069.jpg',
+          'images/product1070.jpg',
+          'images/product1071.jpg',
+          'images/product1072.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 18, name: 'Classic Pique Polo - Burgundy', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1073.jpg',
+          'images/product1074.jpg',
+          'images/product1075.jpg',
+          'images/product1076.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 19, name: 'Classic Pique Polo - Black', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1077.jpg',
+          'images/product1078.jpg',
+          'images/product1079.jpg',
+          'images/product1080.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 20, name: 'Classic Pique Polo - Sky Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1081.jpg',
+          'images/product1082.jpg',
+          'images/product1083.jpg',
+          'images/product1084.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 21, name: 'Classic Pique Polo - Red', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1085.jpg',
+          'images/product1086.jpg',
+          'images/product1087.jpg',
+          'images/product1088.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 22, name: 'Classic Pique Polo - Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1089.jpg',
+          'images/product1090.jpg',
+          'images/product1091.jpg',
+          'images/product1092.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 23, name: 'Classic Pique Polo - Mustard Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1093.jpg',
+          'images/product1094.jpg',
+          'images/product1095.jpg',
+          'images/product1096.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      },
+      {
+        id: 24, name: 'Classic Pique Polo - Teal Blue', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1097.jpg',
+          'images/product1098.jpg',
+          'images/product1099.jpg',
+          'images/product1100.jpg'
+        ],
+      },
+      {
+        id: 25, name: 'Classic Pique Polo - Olive Green', category: 'shirt', price: 1850, originalPrice: 2150,
+        stockStatus: 'in_stock', availableSizes: ['M', 'L', 'XL'],
+        images: [
+          'images/product1101.jpg',
+          'images/product1102.jpg',
+          'images/product1103.jpg',
+          'images/product1104.jpg'
+        ],
+        description: 'Editorial typography print.', features: ['200 GSM', 'Front Print', 'Unisex'], badge: ''
+      }
+    
+
+
+
+      
+    ];
+
+
+
+
+
+    /* ================================================================
+       BUILD PRODUCT CARD HTML
+       - Poora card clickable (opens modal)
+       - Arrows: left-bottom, cycle through 4 images
+       - Quick View / Share: right-bottom
+       - Hover: images[1] dikhata hai, leave karne pe current index ki image
+       - data-product-id: JS ke liye product reference
+       - data-current-index: track current carousel position (0-3)
+    ================================================================ */
+    function buildCard(p) {
+      const displayPrice = p.salePrice || p.price;
+      const hasDiscount = p.originalPrice && p.originalPrice > displayPrice;
+      const discount = hasDiscount ? Math.round((1 - displayPrice / p.originalPrice) * 100) : 0;
+      const badgeHtml = p.badge ? `<div class="product-badge ${p.badge === 'Sale' ? 'sale-badge' : ''}">${p.badge}</div>` : '';
+
+      return `
+    <div class="product-card"
+         data-product-id="${p.id}"
+         data-current-index="0"
+         onclick="handleCardClick(event, ${p.id})">
+      <div class="product-img-wrap">
+        ${badgeHtml}
+        <img
+          class="product-main-img"
+          src="${p.images[0]}"
+          alt="${p.name}"
+          loading="lazy"
+          data-product-id="${p.id}">
+
+        
+
+        <!-- Quick View / Share (right-bottom) -->
+        <div class="card-actions">
+          <button class="card-action-btn"
+                  onclick="event.stopPropagation(); openQuickView(${p.id})"
+                  title="Quick View">
+            <i class="fas fa-eye"></i>
+          </button>
+          <button class="card-action-btn"
+                  onclick="event.stopPropagation(); shareProduct(${p.id})"
+                  title="Share">
+            🔗
+          </button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-price-row">
+          <span class="product-price">PKR ${displayPrice.toLocaleString()}</span>
+          ${hasDiscount ? `<span class="product-original-price">PKR ${p.originalPrice.toLocaleString()}</span><span class="product-discount">-${discount}%</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `;
+    }
+
+    /* ================================================================
+       CARD CLICK HANDLER
+       - Agar click kisi button/a pe hua to stopPropagation already called
+       - Baaki jaga click = open quick view
+    ================================================================ */
+    function handleCardClick(e, productId) {
+      // Buttons/links already call stopPropagation — yahan sirf card area clicks aate hain
+      openQuickView(productId);
+    }
+
+    /* ================================================================
+       HOVER IMAGE SWAP
+       Logic:
+       - mouseenter: show images[1] (hover image)
+       - mouseleave: show images[currentIndex] (current carousel image)
+       
+       Important: hum img.src seedha set karte hain taaki
+       browser cache se instantly aaye aur flicker na ho.
+       
+       Bug fix: addEventListener use karte hain, inline onmouseenter nahi,
+       aur hum track karte hain ki hover chal raha hai ya nahi.
+    ================================================================ */
+    function initCardHover(card) {
+      const img = card.querySelector('.product-main-img');
+      if (!img) return;
+
+      const pid = parseInt(card.dataset.productId);
+      const product = products.find(x => x.id === pid);
+      if (!product || !product.images[1]) return;
+
+      // Pre-load hover image to avoid flicker
+      const preloader = new Image();
+      preloader.src = product.images[1];
+
+      card.addEventListener('mouseenter', function () {
+        const currentIdx = parseInt(card.dataset.currentIndex) || 0;
+        // Store the current-index image as "restore target"
+        card.dataset.restoreSrc = product.images[currentIdx];
+        img.src = product.images[1];
+      });
+
+      card.addEventListener('mouseleave', function () {
+        const currentIdx = parseInt(card.dataset.currentIndex) || 0;
+        img.src = product.images[currentIdx];
+      });
+    }
+
+    /* ================================================================
+       CAROUSEL ARROW HANDLER
+       - direction: -1 (prev) or +1 (next)
+       - Cycles through all 4 images (0-3)
+       - After index change, show the new current image
+       - If mouse is currently hovering, still show hover image (images[1])
+         but update the stored index so mouseleave goes to correct image
+    ================================================================ */
+    function cardArrow(productId, direction) {
+      const card = document.querySelector(`.product-card[data-product-id="${productId}"]`);
+      if (!card) return;
+
+      const product = products.find(x => x.id === productId);
+      if (!product) return;
+
+      const totalImages = product.images.length; // 4
+      let currentIdx = parseInt(card.dataset.currentIndex) || 0;
+      currentIdx = ((currentIdx + direction) + totalImages) % totalImages;
+      card.dataset.currentIndex = currentIdx;
+
+      const img = card.querySelector('.product-main-img');
+      if (!img) return;
+
+      // Check if mouse is currently hovering (card has :hover state)
+      // We check by seeing if the current src is the hover image
+      const isHovering = card.matches(':hover');
+
+      if (isHovering) {
+        // Mouse hovering hai — hover image dikhao, but index update ho gaya
+        // Mouseleave pe woh new index ki image dikhegi
+        img.src = product.images[1];
+        card.dataset.restoreSrc = product.images[currentIdx];
+      } else {
+        // Normal state — new current image dikhao
+        img.src = product.images[currentIdx];
+      }
+    }
+
+    /* ================================================================
+       WHATSAPP URL BUILDERS
+    ================================================================ */
+    function buildWaUrl(name, price) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi SIYAH! 👋\n\nI want to order: *${name}* — PKR ${price}\n\nMy size is: [please mention]\n\nPlease confirm availability.`)}`;
+    }
+    function buildWaUrlModal(name, price, size) {
+      return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(`Hi SIYAH! 👋\n\nI want to order: *${name}* — PKR ${price}\nSize: ${size}\n\nPlease confirm availability and share payment details.`)}`;
+    }
+
+    /* ================================================================
+       QUICK VIEW MODAL
+    ================================================================ */
+    let currentProduct = null;
+    let currentSelectedSize = 'M';
+
+    function openQuickView(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentProduct = p;
+
+      const price = p.salePrice || p.price;
+      const hasDiscount = p.originalPrice && p.originalPrice > price;
+
+      // Main image
+      document.getElementById('modalMainImg').src = p.images[0];
+
+      // Text fields
+      document.getElementById('modalName').innerText = p.name;
+      document.getElementById('modalCategory').innerText = p.category.toUpperCase();
+      document.getElementById('modalPrice').innerHTML = `PKR ${price.toLocaleString()}`;
+      document.getElementById('modalDesc').innerText = p.description;
+
+      // Discount
+      const origEl = document.getElementById('modalOriginal');
+      const discEl = document.getElementById('modalDiscount');
+      if (hasDiscount) {
+        origEl.style.display = 'inline';
+        origEl.innerText = `PKR ${p.originalPrice.toLocaleString()}`;
+        discEl.style.display = 'inline';
+        discEl.innerText = `-${Math.round((1 - price / p.originalPrice) * 100)}% OFF`;
+      } else {
+        origEl.style.display = 'none';
+        discEl.style.display = 'none';
+      }
+
+      // Thumbnails — saari 4 images dikhao
+      let thumbsHtml = '';
+      p.images.forEach((img, i) => {
+        thumbsHtml += `<div class="modal-thumb ${i === 0 ? 'active' : ''}" onclick="switchThumb(this,'${img}')"><img src="${img}" alt="thumb ${i + 1}"></div>`;
+      });
+      document.getElementById('modalThumbs').innerHTML = thumbsHtml;
+
+      // Size selector
+      let defaultSize = p.availableSizes.includes('M') ? 'M' : p.availableSizes[0];
+      if (!defaultSize) defaultSize = 'M';
+      currentSelectedSize = defaultSize;
+
+      let sizesHtml = '';
+      p.availableSizes.forEach(s => {
+        sizesHtml += `<div class="size-chip ${s === defaultSize ? 'selected' : ''}" onclick="selectSize(this,'${s}')">${s}</div>`;
+      });
+      document.getElementById('modalSizes').innerHTML = sizesHtml;
+
+      // Features
+      let featuresHtml = '';
+      (p.features || []).forEach(f => { featuresHtml += `<span class="feature-tag">${f}</span>`; });
+      document.getElementById('modalFeatures').innerHTML = featuresHtml;
+
+      // Order button
+      document.getElementById('modalOrderBtn').href = buildWaUrlModal(p.name, price, currentSelectedSize);
+
+      // Open modal
+      document.getElementById('modal').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function closeModalOnOverlay(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    function switchThumb(el, src) {
+      document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+      el.classList.add('active');
+      const imgEl = document.getElementById('modalMainImg');
+      imgEl.style.opacity = '0';
+      setTimeout(() => {
+        imgEl.src = src;
+        imgEl.style.opacity = '1';
+      }, 150);
+    }
+
+    function selectSize(el, size) {
+      document.querySelectorAll('#modalSizes .size-chip').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      currentSelectedSize = size;
+      if (currentProduct) {
+        document.getElementById('modalOrderBtn').href = buildWaUrlModal(
+          currentProduct.name,
+          currentProduct.salePrice || currentProduct.price,
+          currentSelectedSize
+        );
+      }
+    }
+
+    function copyOrderMsgFromModal() {
+      if (!currentProduct) return;
+      const msg = `I want to order ${currentProduct.name} - PKR ${currentProduct.salePrice || currentProduct.price}. Size: ${currentSelectedSize}`;
+      navigator.clipboard.writeText(msg).then(() => showToast('✅ Order message copied!'));
+    }
+
+    function shareProductFromModal() {
+      if (!currentProduct) return;
+      shareProduct(currentProduct.id);
+    }
+
+    function shareProduct(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const url = window.location.href.split('#')[0];
+      if (navigator.share) {
+        navigator.share({ title: `SIYAH — ${p.name}`, text: `Check out ${p.name} at SIYAH!`, url }).catch(() => fallbackShare(url));
+      } else {
+        fallbackShare(url);
+      }
+    }
+
+    function fallbackShare(url) {
+      navigator.clipboard.writeText(url).then(() => showToast('🔗 Product link copied!'));
+    }
+
+    /* ================================================================
+       TOAST NOTIFICATION
+    ================================================================ */
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.opacity = '1';
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 2500);
+    }
+
+    /* ================================================================
+       SIZE GUIDE
+    ================================================================ */
+    function openSizeGuide() { document.getElementById('sizeGuideOverlay').classList.add('open'); }
+    function closeSizeGuide() { document.getElementById('sizeGuideOverlay').classList.remove('open'); }
+    function closeSizeGuideOnOverlay(e) { if (e.target === document.getElementById('sizeGuideOverlay')) closeSizeGuide(); }
+
+    /* ================================================================
+       RENDER GRIDS
+    ================================================================ */
+    function renderGrid(containerId, filterFn, limit, sizeFilter) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      let items = products.filter(filterFn);
+      if (sizeFilter) items = items.filter(p => p.availableSizes.includes(sizeFilter));
+      if (limit) items = items.slice(0, limit);
+
+      if (items.length === 0) {
+        el.innerHTML = '<div class="no-products">No products found.</div>';
+        return;
+      }
+
+      el.innerHTML = items.map(buildCard).join('');
+
+      // Hover listeners attach karo har card ke liye
+      el.querySelectorAll('.product-card').forEach(card => initCardHover(card));
+    }
+
+    function renderAll() {
+      renderGrid('homeShirts', p => p.category === 'shirt', 4);
+      renderGrid('homeTrousers', p => p.category === 'trouser', 4);
+      renderGrid('homeSale', p => p.category === 'sale', 4);
+      renderGrid('allShirts', p => p.category === 'shirt');
+      renderGrid('allTrousers', p => p.category === 'trouser');
+      renderGrid('allSale', p => p.category === 'sale');
+    }
+
+    /* ================================================================
+       PAGE NAVIGATION
+    ================================================================ */
+    let currentPage = 'home';
+    function showPage(pageId) {
+      currentPage = pageId;
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(`page-${pageId}`).classList.add('active');
+      window.scrollTo(0, 0);
+      document.querySelectorAll('.nav-link').forEach(l => l.classList.toggle('active', l.dataset?.page === pageId));
+      if (document.getElementById('searchInput').value) clearSearch();
+      return false;
+    }
+
+    /* ================================================================
+       FAQ ACCORDION
+    ================================================================ */
+    function toggleFaq(btn) {
+      const item = btn.parentElement;
+      const wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!wasOpen) item.classList.add('open');
+    }
+
+    /* ================================================================
+       MOBILE MENU
+    ================================================================ */
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+      document.getElementById('hamburger').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+      document.getElementById('hamburger').classList.remove('open');
+    }
+
+    /* ================================================================
+       ANNOUNCEMENT BAR DISMISS
+    ================================================================ */
+    function dismissAnnBar() {
+      document.getElementById('annBar').style.display = 'none';
+      document.querySelector('.nav').style.top = '0';
+      document.querySelectorAll('.page').forEach(p => p.style.marginTop = 'var(--nav-h)');
+      document.getElementById('mobileMenu').style.top = 'var(--nav-h)';
+      try { localStorage.setItem('ann_dismissed', '1'); } catch (e) { }
+    }
+    // Check on load
+    if (localStorage.getItem('ann_dismissed') === '1') {
+      // Run after DOM ready
+      document.addEventListener('DOMContentLoaded', dismissAnnBar);
+      // Also run immediately in case DOMContentLoaded already fired
+      if (document.readyState !== 'loading') dismissAnnBar();
+    }
+
+    /* ================================================================
+       SEARCH
+    ================================================================ */
+    let searchOpen = false;
+    function toggleSearch() {
+      const wrap = document.getElementById('searchWrap');
+      const input = document.getElementById('searchInput');
+      searchOpen = !searchOpen;
+      wrap.classList.toggle('open', searchOpen);
+      if (searchOpen) input.focus();
+      else clearSearch();
+    }
+
+    function handleSearch() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      document.getElementById('searchClear').classList.toggle('visible', q.length > 0);
+      if (!q) { renderAll(); return; }
+
+      const grids = {
+        home: [{ id: 'homeShirts', cat: 'shirt' }, { id: 'homeTrousers', cat: 'trouser' }, { id: 'homeSale', cat: 'sale' }],
+        shirts: [{ id: 'allShirts', cat: 'shirt' }],
+        trousers: [{ id: 'allTrousers', cat: 'trouser' }],
+        sale: [{ id: 'allSale', cat: 'sale' }]
+      };
+
+      (grids[currentPage] || grids.home).forEach(({ id, cat }) => {
+        renderGrid(id, p => p.category === cat && (p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q)), null);
+      });
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchClear').classList.remove('visible');
+      renderAll();
+    }
+
+    /* ================================================================
+       FILTER BY SIZE
+    ================================================================ */
+    function applyFilter(gridId, category) {
+      const selectIdMap = { allShirts: 'shirtsFilter', allTrousers: 'trousersFilter', allSale: 'saleFilter' };
+      const clearIdMap = { allShirts: 'shirtsFilterClear', allTrousers: 'trousersFilterClear', allSale: 'saleFilterClear' };
+
+      const sel = document.getElementById(selectIdMap[gridId]);
+      const size = sel ? sel.value : '';
+      const clearBtn = document.getElementById(clearIdMap[gridId]);
+      if (clearBtn) clearBtn.classList.toggle('visible', !!size);
+
+      renderGrid(gridId, p => p.category === category, null, size || null);
+    }
+
+    function clearFilter(selectId, gridId, category) {
+      document.getElementById(selectId).value = '';
+      const clearIdMap = { allShirts: 'shirtsFilterClear', allTrousers: 'trousersFilterClear', allSale: 'saleFilterClear' };
+      const clearBtn = document.getElementById(clearIdMap[gridId]);
+      if (clearBtn) clearBtn.classList.remove('visible');
+      renderGrid(gridId, p => p.category === category);
+    }
+
+    /* ================================================================
+       SCROLL — Nav shadow
+    ================================================================ */
+    window.addEventListener('scroll', () => {
+      document.getElementById('mainNav').classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ================================================================
+       KEYBOARD SHORTCUTS
+    ================================================================ */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeSizeGuide();
+      }
+    });
+
+    /* ================================================================
+       INIT — Render all grids on page load
+    ================================================================ */
+    renderAll();
+  </script>
+</body>
+
+</html>
